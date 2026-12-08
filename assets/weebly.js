@@ -10,8 +10,8 @@
     "#ep-list .ep-l button{width:42px;height:42px;border-radius:12px;border:1px solid #d9d2c5;background:#fff;font:700 18px Georgia,serif;color:#2a2622;cursor:pointer}" +
     "#ep-list .ep-l button[aria-pressed=true]{background:#1f5c45;border-color:#1f5c45;color:#fff}" +
     "#ep-list .ep-n{color:#6d655c;font-size:15px;margin:0 0 10px}" +
-    "#ep-list ul{list-style:none;margin:0;padding:0}" +
-    "#ep-list li{padding:12px 0;border-bottom:1px solid #ebe5da}" +
+    "#ep-list ul{list-style:none!important;margin:0!important;padding:0!important}" +
+    "#ep-list li{list-style:none!important;margin:0!important;padding:12px 0!important;border-bottom:1px solid #ebe5da}#ep-list li::marker{content:\"\"}" +
     "#ep-list li a{font:700 19px Georgia,serif;color:#1f5c45;text-decoration:none}" +
     "#ep-list li small{display:inline-block;margin-left:8px;color:#9a7b2f;font-size:13px}" +
     "#ep-list li p{margin:3px 0 0;color:#4a443e}" +
