@@ -35,7 +35,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 .hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:0 0 18px;letter-spacing:-.025em;max-width:900px}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero p.sub{color:#c9d8e8;font-size:clamp(17px,2.2vw,20px);max-width:640px;margin:0 0 30px}
-.search{position:relative;max-width:680px}
+.search{position:relative;max-width:680px;scroll-margin-top:84px}
 .search input{width:100%;font:500 19px Commissioner,system-ui,sans-serif;padding:20px 22px 20px 58px;border-radius:18px;border:1px solid rgb(255 255 255/.25);
 background:rgb(255 255 255/.12);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px -20px rgb(0 0 0/.6)}
 .search input::placeholder{color:#b9cbe0}
@@ -47,11 +47,21 @@ background:rgb(255 255 255/.12);color:#fff;backdrop-filter:blur(14px);-webkit-ba
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .stats span{padding:10px 16px;border-radius:14px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);font-size:14px;color:#c9d8e8}
 .stats b{display:block;font:700 24px/1.1 Literata,Georgia,serif;color:#fff}
+.hres{max-width:680px;margin-top:12px;background:var(--card);color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 24px 60px -20px rgb(0 0 0/.6);border:1px solid var(--line)}
+.rlab{margin:6px 10px 4px;font-size:14px;color:var(--mute)}.rlab:empty{display:none}
+.rlist{list-style:none;margin:0;padding:0;max-height:min(56vh,460px);overflow:auto}
+.rlist li{position:relative;padding:12px 14px;border-radius:12px}
+.rlist li+li{border-top:1px solid var(--line)}
+.rlist li:hover{background:color-mix(in oklab,var(--brand) 8%,transparent)}
+.rlist a{font:700 19px Literata,Georgia,serif;color:var(--ink);text-decoration:none}
+.rlist a::after{content:"";position:absolute;inset:0}
+.rlist p{margin:2px 0 0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.rlist .tag{margin:6px 0 0}
+.rnone{margin:8px 12px;font-size:15px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips a{color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid rgb(255 255 255/.22)}
 .chips a:hover{background:rgb(255 255 255/.12)}
 /* results */
-#res{margin-top:-46px;position:relative;z-index:2}
 /* letters */
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:34px 0 8px}
 .letters a{aspect-ratio:1;display:grid;place-items:center;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font:700 22px Literata,Georgia,serif;color:var(--ink);transition:transform .15s,border-color .15s}
@@ -134,7 +144,7 @@ footer a{color:#fff}footer h2{color:#fff;font-size:22px;margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1360244648895302" crossorigin="anonymous"></script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "DefinedTerm", "name": "Δρένιος", "description": "Από το «δρένιος», το ξύλο της οξιάς και το χρώμα του· μεταφορικά ο αναίσθητος, ο ξερός σαν ξύλο.", "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "Ελληνικά επίθετα", "url": "https://ktsiminakis.github.io/epitheta/"}}, {"@context": "https://schema.org", "@type": "Article", "headline": "Δρένιος: προέλευση και σημασία του επιθέτου", "inLanguage": "el", "dateModified": "2026-12-08", "mainEntityOfPage": "https://ktsiminakis.github.io/epitheta/drenios/", "author": {"@type": "Organization", "name": "Ελληνικά επίθετα", "url": "https://ktsiminakis.github.io/epitheta/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ελληνικά επίθετα", "item": "https://ktsiminakis.github.io/epitheta/"}, {"@type": "ListItem", "position": 2, "name": "Δρένιος", "item": "https://ktsiminakis.github.io/epitheta/drenios/"}]}]</script></head><body>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "DefinedTerm", "name": "Δρένιος", "description": "Από το «δρένιος», το ξύλο της οξιάς και το χρώμα του· μεταφορικά ο αναίσθητος, ο ξερός σαν ξύλο.", "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "Ελληνικά επίθετα", "url": "https://ktsiminakis.github.io/epitheta/"}}, {"@context": "https://schema.org", "@type": "Article", "headline": "Δρένιος: προέλευση και σημασία του επιθέτου", "inLanguage": "el", "dateModified": "2026-12-09", "mainEntityOfPage": "https://ktsiminakis.github.io/epitheta/drenios/", "author": {"@type": "Organization", "name": "Ελληνικά επίθετα", "url": "https://ktsiminakis.github.io/epitheta/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ελληνικά επίθετα", "item": "https://ktsiminakis.github.io/epitheta/"}, {"@type": "ListItem", "position": 2, "name": "Δρένιος", "item": "https://ktsiminakis.github.io/epitheta/drenios/"}]}]</script></head><body>
 <header class="bar"><div class="wrap"><a class="logo" href="https://ktsiminakis.github.io/epitheta/"><i>Ε</i>Ελληνικά επίθετα</a><nav><a class="hm" href="https://ktsiminakis.github.io/epitheta/#katalixeis">Καταλήξεις</a><a href="https://ktsiminakis.github.io/epitheta/#grammata">Α–Ω</a><a href="https://ktsiminakis.github.io/epitheta/methodos/">Πηγές</a></nav></div></header>
 <section class="band"><div class="wrap"><a class="back" href="https://ktsiminakis.github.io/epitheta/">← Όλα τα επίθετα</a>
 <h1>Δρένιος</h1><span class="tag">Από παρατσούκλι</span>

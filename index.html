@@ -35,7 +35,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 .hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:0 0 18px;letter-spacing:-.025em;max-width:900px}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero p.sub{color:#c9d8e8;font-size:clamp(17px,2.2vw,20px);max-width:640px;margin:0 0 30px}
-.search{position:relative;max-width:680px}
+.search{position:relative;max-width:680px;scroll-margin-top:84px}
 .search input{width:100%;font:500 19px Commissioner,system-ui,sans-serif;padding:20px 22px 20px 58px;border-radius:18px;border:1px solid rgb(255 255 255/.25);
 background:rgb(255 255 255/.12);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px -20px rgb(0 0 0/.6)}
 .search input::placeholder{color:#b9cbe0}
@@ -47,11 +47,21 @@ background:rgb(255 255 255/.12);color:#fff;backdrop-filter:blur(14px);-webkit-ba
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .stats span{padding:10px 16px;border-radius:14px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);font-size:14px;color:#c9d8e8}
 .stats b{display:block;font:700 24px/1.1 Literata,Georgia,serif;color:#fff}
+.hres{max-width:680px;margin-top:12px;background:var(--card);color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 24px 60px -20px rgb(0 0 0/.6);border:1px solid var(--line)}
+.rlab{margin:6px 10px 4px;font-size:14px;color:var(--mute)}.rlab:empty{display:none}
+.rlist{list-style:none;margin:0;padding:0;max-height:min(56vh,460px);overflow:auto}
+.rlist li{position:relative;padding:12px 14px;border-radius:12px}
+.rlist li+li{border-top:1px solid var(--line)}
+.rlist li:hover{background:color-mix(in oklab,var(--brand) 8%,transparent)}
+.rlist a{font:700 19px Literata,Georgia,serif;color:var(--ink);text-decoration:none}
+.rlist a::after{content:"";position:absolute;inset:0}
+.rlist p{margin:2px 0 0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.rlist .tag{margin:6px 0 0}
+.rnone{margin:8px 12px;font-size:15px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips a{color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid rgb(255 255 255/.22)}
 .chips a:hover{background:rgb(255 255 255/.12)}
 /* results */
-#res{margin-top:-46px;position:relative;z-index:2}
 /* letters */
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:34px 0 8px}
 .letters a{aspect-ratio:1;display:grid;place-items:center;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font:700 22px Literata,Georgia,serif;color:var(--ink);transition:transform .15s,border-color .15s}
@@ -142,6 +152,7 @@ footer a{color:#fff}footer h2{color:#fff;font-size:22px;margin:0 0 6px}
 <form class="search" role="search" onsubmit="event.preventDefault()"><label for="q" class="sr">Αναζήτηση επιθέτου</label>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Γράψε το επίθετό σου…" autocomplete="off" enterkeyhint="search" spellcheck="false"></form>
 <div class="hint">Και χωρίς τόνους ή με λατινικά: «papadopoulos».</div>
+<div class="hres" id="hres" aria-live="polite" hidden><p id="rlab" class="rlab"></p><ul id="res" class="rlist"></ul><p id="none" class="rnone" hidden></p></div>
 <div class="chips"><a href="https://ktsiminakis.github.io/epitheta/papadopoulos/">Παπαδόπουλος</a><a href="https://ktsiminakis.github.io/epitheta/karagiannis/">Καραγιάννης</a><a href="https://ktsiminakis.github.io/epitheta/papadakis/">Παπαδάκης</a><a href="https://ktsiminakis.github.io/epitheta/georgiadis/">Γεωργιάδης</a><a href="https://ktsiminakis.github.io/epitheta/dimitratos/">Δημητράτος</a><a href="https://ktsiminakis.github.io/epitheta/vlachos/">Βλάχος</a></div>
 <div class="stats"><span><b>2.180</b>επίθετα</span><span><b>5.151</b>μορφές</span><span><b>24</b>γράμματα</span></div></div>
 <aside class="demo" aria-label="Παράδειγμα"><div class="demo-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
@@ -150,7 +161,6 @@ footer a{color:#fff}footer h2{color:#fff;font-size:22px;margin:0 0 6px}
 <p class="dtxt">«Ο γιος του παπά». Το πιο συχνό επίθετο στην Ελλάδα.</p>
 <div class="dtags"><span>Από εκκλησία</span><span>Πελοπόννησος</span></div></aside></div></section>
 <main class="wrap">
-<div aria-live="polite"><ul id="res" class="grid" hidden></ul><p id="none" class="empty" hidden></p></div>
 <h2 id="grammata">Διάλεξε γράμμα</h2><nav class="letters" aria-label="Γράμματα"><a href="https://ktsiminakis.github.io/epitheta/gramma/alfa/">Α</a><a href="https://ktsiminakis.github.io/epitheta/gramma/vita/">Β</a><a href="https://ktsiminakis.github.io/epitheta/gramma/gamma/">Γ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/delta/">Δ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/epsilon/">Ε</a><a href="https://ktsiminakis.github.io/epitheta/gramma/zita/">Ζ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/ita/">Η</a><a href="https://ktsiminakis.github.io/epitheta/gramma/thita/">Θ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/giota/">Ι</a><a href="https://ktsiminakis.github.io/epitheta/gramma/kappa/">Κ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/lamda/">Λ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/mi/">Μ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/ni/">Ν</a><a href="https://ktsiminakis.github.io/epitheta/gramma/xi/">Ξ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/omikron/">Ο</a><a href="https://ktsiminakis.github.io/epitheta/gramma/pi/">Π</a><a href="https://ktsiminakis.github.io/epitheta/gramma/ro/">Ρ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/sigma/">Σ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/taf/">Τ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/ypsilon/">Υ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/fi/">Φ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/chi/">Χ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/psi/">Ψ</a><a href="https://ktsiminakis.github.io/epitheta/gramma/omega/">Ω</a></nav>
 <h2>Από πού βγαίνουν τα ελληνικά επίθετα</h2><p class="lede">Σχεδόν κάθε ελληνικό επίθετο ξεκίνησε με έναν από πέντε τρόπους.</p>
 <ul class="bento"><li class="big"><span class="ico g-B" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><h3>Από βαφτιστικό</h3><p>Ο πιο συχνός δρόμος: το όνομα του πατέρα ή του παππού έγινε όνομα όλης της οικογένειας.</p><div class="ex">Γεωργίου · Νικολαΐδης · Γιαννόπουλος · Μανωλάκης</div></li><li class=""><span class="ico g-A" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M3 21h18"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></span><h3>Από εκκλησία ή αξίωμα</h3><p>Ο παπάς, ο ψάλτης, ο χατζής, ο άρχοντας.</p><div class="ex">Παπαδόπουλος · Οικονόμου · Χατζής</div></li><li class=""><span class="ico g-E" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15 22 10.6l-6.6-6.6-4.4 4.4"/><path d="m13 6 5 5"/></svg></span><h3>Από επάγγελμα</h3><p>Η δουλειά του προγόνου.</p><div class="ex">Ράπτης · Μυλωνάς · Ψαράς</div></li><li class=""><span class="ico g-T" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h3>Από τόπο</h3><p>Από πού ήρθε η οικογένεια.</p><div class="ex">Κρητικός · Πολίτης · Μανιάτης</div></li><li class=""><span class="ico g-P" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></span><h3>Από παρατσούκλι</h3><p>Πώς έμοιαζε ή πώς ήταν ο πρόγονος.</p><div class="ex">Μαύρος · Κοντός · Ζερβός</div></li></ul>
@@ -171,15 +181,22 @@ const load=()=>D?Promise.resolve(D):fetch('data.json').then(r=>r.json()).then(j=
 const GL=[["th", "\u03b8"], ["ps", "\u03c8"], ["ks", "\u03be"], ["ch", "\u03c7"], ["kh", "\u03c7"], ["ou", "\u03bf\u03c5"], ["mp", "\u03bc\u03c0"], ["nt", "\u03bd\u03c4"], ["gk", "\u03b3\u03ba"], ["a", "\u03b1"], ["b", "\u03b2"], ["v", "\u03b2"], ["g", "\u03b3"], ["d", "\u03b4"], ["e", "\u03b5"], ["z", "\u03b6"], ["h", "\u03b7"], ["i", "\u03b9"], ["k", "\u03ba"], ["l", "\u03bb"], ["m", "\u03bc"], ["n", "\u03bd"], ["x", "\u03be"], ["o", "\u03bf"], ["p", "\u03c0"], ["r", "\u03c1"], ["s", "\u03c3"], ["t", "\u03c4"], ["y", "\u03c5"], ["f", "\u03c6"], ["c", "\u03ba"], ["w", "\u03c9"], ["u", "\u03bf\u03c5"], ["j", "\u03c4\u03b6"], ["q", "\u03ba"]];
 const st=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
 const gr=s=>{s=s.toLowerCase();if(!/[a-z]/.test(s))return st(s);let o='';for(let i=0;i<s.length;){let hit=GL.find(([l])=>s.startsWith(l,i));if(hit){o+=hit[1];i+=hit[0].length}else{o+=s[i];i++}}return st(o)};
-const res=document.getElementById('res'),none=document.getElementById('none'),q=document.getElementById('q');
+const res=document.getElementById('res'),none=document.getElementById('none'),q=document.getElementById('q'),hres=document.getElementById('hres'),rlab=document.getElementById('rlab');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function find(){const v=gr(q.value.trim());if(v.length<2){res.hidden=true;none.hidden=true;return}
+const fz=v=>v.replace(/ι/g,'[ιηυ]').replace(/ο/g,'[οω]').replace(/ε/g,'(ε|αι)');
+const look=v=>{const re=new RegExp('(^|\s)'+fz(v));return D.filter(d=>re.test(d.k))};
+async function find(){const raw=q.value.trim(),v=gr(raw);if(v.length<2){hres.hidden=true;return}
  await load();
- const alt=v.replace(/ι/g,'[ιηυ]').replace(/ο/g,'[οω]').replace(/ε/g,'(ε|αι)');const re=new RegExp('(^|\\s)'+alt);
- const hits=D.filter(d=>re.test(d.k)).slice(0,12);
- res.innerHTML=hits.map(d=>`<li class="card"><div><a class="name" href="${B}${d.s}/">${esc(d.n)}</a><p>${esc(d.m)}…</p><span class="tag">${esc(d.t)}</span></div></li>`).join('');
- res.hidden=!hits.length;none.hidden=!!hits.length;
- none.innerHTML=hits.length?'':'Δεν το έχουμε ακόμα. Δες παρακάτω τι λέει η κατάληξή του, και ξαναπέρνα: η λίστα μεγαλώνει κάθε μέρα.';}
+ let hits=look(v),near=false;
+ if(!hits.length){const stem=v.replace(/(ουσ|ασ|ησ|οσ|ισ|εσ|ου|α|η|ο|ι)$/,'');if(stem.length>=3&&stem!==v){hits=look(stem);near=hits.length>0}}
+ hits=hits.slice(0,12);
+ res.innerHTML=hits.map(d=>`<li><a href="${B}${d.s}/">${esc(d.n)}</a><p>${esc(d.m)}…</p><span class="tag">${esc(d.t)}</span></li>`).join('');
+ rlab.textContent=near?`Δεν βρήκαμε ακριβώς «${raw}». Μήπως είναι κάποιο από αυτά;`:'';
+ const e=EN.find(([k])=>v.endsWith(k));
+ none.hidden=!!hits.length;
+ none.innerHTML=hits.length?'':`Δεν έχουμε ακόμα το «${esc(raw)}». `+(e?`Η κατάληξη <b>-${esc(e[1])}</b> συνήθως δείχνει <b>${esc(e[2])}</b>. `:'')+'Η λίστα μεγαλώνει κάθε εβδομάδα, ξαναπέρνα.';
+ hres.hidden=false;
+ const f=q.closest('form');if(f.getBoundingClientRect().top>innerHeight*0.3)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
 q.addEventListener('input',find);q.addEventListener('focus',load,{once:true});
 const q2=document.getElementById('q2'),o2=document.getElementById('out2');
 q2.addEventListener('input',()=>{const v=gr(q2.value.trim());if(v.length<3){o2.textContent='';return}
